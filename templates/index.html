@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Global Sales and Performance Dashboard">
+    <title>Global Sales Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .ml-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+        }
+        .ml-section h2 {
+            margin-top: 0;
+        }
+        .ml-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .ml-field label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+        .ml-field input,
+        .ml-field select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d5dbe3;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+        .ml-button {
+            margin-top: 22px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .ml-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+        .ml-result {
+            margin-top: 22px;
+            padding: 20px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 9px;
+        }
+        .ml-result[hidden] {
+            display: none;
+        }
+        .ml-result h3 {
+            margin-top: 0;
+        }
+        .ml-prediction {
+            font-size: 30px;
+            font-weight: 700;
+            color: #15803d;
+        }
+        .ml-status {
+            margin-top: 12px;
+            color: #64748b;
+        }
+        .ml-error {
+            color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+    <header>
+        <h1>Global Sales Dashboard</h1>
+        <p>Global Sales & Performance Overview</p>
+    </header>
+    <main>
+        <section id="filters">
+            <h2>Filters</h2>
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate">
+            <label for="endDate">End Date</label>
+            <input type="date" id="endDate">
+            <select id="marketFilter">
+                <option value="">All Markets</option>
+            </select>
+            <select id="regionFilter">
+                <option value="">All Regions</option>
+            </select>
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+            </select>
+            <select id="segmentFilter">
+                <option value="">All Segments</option>
+            </select>
+            <button id="resetFilters">Reset Filters</button>
+        </section>
+        <section id="kpis">
+            <div>
+                <h3>Total Sales</h3>
+                <p id="totalSales">Loading...</p>
+            </div>
+            <div>
+                <h3>Total Profit</h3>
+                <p id="totalProfit">Loading...</p>
+            </div>
+            <div>
+                <h3>Total Orders</h3>
+                <p id="totalOrders">Loading...</p>
+            </div>
+            <div>
+                <h3>Return Rate</h3>
+                <p id="returnRate">Loading...</p>
+            </div>
+        </section>
+        <section id="machineLearning" class="ml-section">
+            <h2>Sales Prediction</h2>
+            <p>
+                Predict sales using Machine Learning models.
+            </p>
+            <p id="mlModelStatus" class="ml-status">
+                Loading Machine Learning Model...
+            </p>
+            <form id="predictionForm">
+                <div class="ml-form-grid">
+                    <div class="ml-field">
+                        <label for="mlOrderDate">Order Date</label>
+                        <input
+                            type="date"
+                            id="mlOrderDate"
+                            value="2014-07-31"
+                            required
+                        >
+                    </div>
+                    <div class="ml-field">
+                        <label for="mlCountry">Country</label>
+                        <select id="mlCountry" required>
+                            <option value="">Select Country</option>
+                        </select>
+                    </div>
+                    <div class="ml-field">
+                        <label for="mlMarket">Market</label>
+                        <select id="mlMarket" required>
+                            <option value="">Select Market</option>
+                        </select>
+                    </div>
+                    <div class="ml-field">
+                        <label for="mlRegion">Region</label>
+                        <select id="mlRegion" required>
+                            <option value="">Select Region</option>
+                        </select>
+                    </div>
+                    <div class="ml-field">
+                        <label for="mlCategory">Category</label>
+                        <select id="mlCategory" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div class="ml-field">
+                        <label for="mlSubCategory">Sub-Category</label>
+                        <select id="mlSubCategory" required>
+                            <option value="">Select Sub-Category</option>
+                        </select>
+                    </div>
+                    <div class="ml-field">
+                        <label for="mlSegment">Segment</label>
+                        <select id="mlSegment" required>
+                            <option value="">Select Segment</option>
+                        </select>
+                    </div>
+                    <div class="ml-field">
+                        <label for="mlShipMode">Ship Mode</label>
+                        <select id="mlShipMode" required>
+                            <option value="">Select Ship Mode</option>
+                        </select>
+                    </div>
+                    <div class="ml-field">
+                        <label for="mlPriority">Order Priority</label>
+                        <select id="mlPriority" required>
+                            <option value="">Select Priority</option>
+                        </select>
+                    </div>
+                    <div class="ml-field">
+                        <label for="mlQuantity">Quantity</label>
+                        <input
+                            type="number"
+                            id="mlQuantity"
+                            min="1"
+                            step="1"
+                            value="7"
+                            required
+                        >
+                    </div>
+                    <div class="ml-field">
+                        <label for="mlDiscount">Discount</label>
+                        <input
+                            type="number"
+                            id="mlDiscount"
+                            min="0"
+                            max="1"
+                            step="0.01"
+                            value="0"
+                            required
+                        >
+                    </div>
+                </div>
+                <button
+                    type="submit"
+                    id="predictButton"
+                    class="ml-button"
+                >
+                    Predict Sales
+                </button>
+            </form>
+            <div id="mlResult" class="ml-result" hidden>
+                <h3>Predicted Sales</h3>
+                <div id="predictedSales" class="ml-prediction">
+                    0.00
+                </div>
+                <p id="predictionModel"></p>
+                <p>Prediction Unit: One Order Line</p>
+            </div>
+            <p id="mlError" class="ml-status ml-error"></p>
+        </section>
+        <section id="charts">
+            <div>
+                <h3>Monthly Sales Trend</h3>
+                <div id="monthlySalesChart"></div>
+            </div>
+            <div>
+                <h3>Top 10 Countries by Sales</h3>
+                <div id="topCountriesChart"></div>
+            </div>
+            <div>
+                <h3>Sales Contribution by Category</h3>
+                <div id="categorySalesChart"></div>
+            </div>
+            <div>
+                <h3>Top 10 Products by Sales</h3>
+                <div id="topProductsChart"></div>
+            </div>
+            <div>
+                <h3>Sales and Profit by Market</h3>
+                <div id="marketPerformanceChart"></div>
+            </div>
+            <div>
+                <h3>Discount vs Profit</h3>
+                <div id="discountProfitChart"></div>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+    <script src="{{ url_for('static', filename='js/charts/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/machine_learning.js') }}"></script>
+<script src="{{ url_for('static', filename='js/visual_effects.js') }}"></script>
+</body>
+</html>

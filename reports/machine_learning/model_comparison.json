@@ -1,0 +1,34 @@
+{
+    "best_model": "HistGradientBoosting",
+    "target": "Sales",
+    "features": [
+        "Order_Month",
+        "Order_DayOfWeek",
+        "Quantity",
+        "Discount",
+        "Country",
+        "Market",
+        "Region",
+        "Category",
+        "Sub-Category",
+        "Segment",
+        "Ship Mode",
+        "Order Priority"
+    ],
+    "training_records": 33759,
+    "testing_records": 17531,
+    "metrics": {
+        "Random Forest": {
+            "MAE": 151.9688201825629,
+            "RMSE": 359.5557399113589,
+            "R2": 0.4332736750577283,
+            "Training Time": 4.010430097579956
+        },
+        "HistGradientBoosting": {
+            "MAE": 146.731904898111,
+            "RMSE": 342.82294413322285,
+            "R2": 0.4847942579296599,
+            "Training Time": 4.374107122421265
+        }
+    }
+}

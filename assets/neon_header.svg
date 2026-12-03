@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#090b11"/><stop offset="1" stop-color="#15101a"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1200" height="190" rx="18" fill="url(#g)" stroke="#ff3155" stroke-width="3"/>
+<path d="M28 25 V165" stroke="#ff3155" stroke-width="5" filter="url(#glow)"/>
+<text x="70" y="75" fill="#ff3155" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">DSAI 203  /  DATA INTEGRATION AND VISUALIZATION</text>
+<text x="70" y="132" fill="#f4f6fa" font-family="Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="1">GLOBAL SALES DASHBOARD</text>
+<text x="1125" y="132" fill="#ff7890" font-family="Arial, sans-serif" font-size="17" text-anchor="end" letter-spacing="2">NEON RED EDITION</text>
+</svg>
