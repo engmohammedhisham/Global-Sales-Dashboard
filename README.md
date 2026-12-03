@@ -1,8 +1,14 @@
 # Global Sales & Performance Dashboard
 
-![Project](https://img.shields.io/badge/PROJECT-GLOBAL_SALES-ff3045?style=for-the-badge&labelColor=090b11)
-![Course](https://img.shields.io/badge/DSAI_203-DATA_INTEGRATION_%26_VISUALIZATION-ff3045?style=for-the-badge&labelColor=090b11)
-![Theme](https://img.shields.io/badge/UI-NEON_RED_DARK-ff3045?style=for-the-badge&labelColor=090b11)
+
+\
+
+
+## Dashboard Preview
+
+\<p align="center">   \<img src="docs/screenshots/dashboard.png" alt="Global Sales Dashboard Preview" width="100%"> \</p>
+
+\<p align="center">   \<em>Interactive Global Sales & Performance Dashboard\</em> \</p>
 
 An interactive retail analytics dashboard built with **Python, Flask, SQLite, JavaScript, and amCharts 5**. The dashboard explores sales performance across time, countries, markets, categories, and products. A transaction-line Sales prediction model is included as an additional component.
 
@@ -10,27 +16,27 @@ An interactive retail analytics dashboard built with **Python, Flask, SQLite, Ja
 
 ## 1. Project Snapshot
 
-| Item | Verified project content |
-|---|---|
-| Course | DSAI 203 — Data Integration and Visualization |
-| Project | Global Sales and Performance Dashboard |
-| Dataset | Global Superstore workbook (`data/raw/Global Superstore.xls`) |
-| Database | SQLite (`database/global_sales.db`) |
-| Backend | Flask JSON API |
-| Frontend | HTML, CSS, JavaScript |
-| Charts | amCharts 5 |
+| Item      | Verified project content                                      |
+| --------- | ------------------------------------------------------------- |
+| Course    | DSAI 203 — Data Integration and Visualization                 |
+| Project   | Global Sales and Performance Dashboard                        |
+| Dataset   | Global Superstore workbook (`data/raw/Global Superstore.xls`) |
+| Database  | SQLite (`database/global_sales.db`)                           |
+| Backend   | Flask JSON API                                                |
+| Frontend  | HTML, CSS, JavaScript                                         |
+| Charts    | amCharts 5                                                    |
 | ML add-on | scikit-learn regression model predicting Sales per order line |
 
 ## 2. Dataset Summary
 
 The SQLite database contains:
 
-| Table | Rows | Purpose |
-|---|---:|---|
-| `orders` | 25,035 | Unique Order IDs |
+| Table         |   Rows | Purpose                                          |
+| ------------- | -----: | ------------------------------------------------ |
+| `orders`      | 25,035 | Unique Order IDs                                 |
 | `order_lines` | 51,290 | Transaction-line records and analytical measures |
-| `returns` | 1,173 | Return records; 1,172 distinct Order IDs |
-| `people` | 13 | Region-to-person mapping |
+| `returns`     |  1,173 | Return records; 1,172 distinct Order IDs         |
+| `people`      |     13 | Region-to-person mapping                         |
 
 Date coverage: **2011-01-01 to 2014-12-31**. The data contains 147 countries, 7 markets, 13 regions, 3 categories, 17 sub-categories, 10,292 Product IDs, and 3,788 product names.
 
@@ -46,6 +52,7 @@ Date coverage: **2011-01-01 to 2014-12-31**. The data contains 147 countries, 7 
 ## 3. Dashboard Features
 
 ### Global filters
+
 - Start Date and End Date (inclusive)
 - Market
 - Region
@@ -54,6 +61,7 @@ Date coverage: **2011-01-01 to 2014-12-31**. The data contains 147 countries, 7 
 - Reset Filters
 
 ### KPIs
+
 - Total Sales
 - Total Profit
 - Total Orders (distinct Order IDs)
@@ -61,14 +69,14 @@ Date coverage: **2011-01-01 to 2014-12-31**. The data contains 147 countries, 7 
 
 ### Six charts
 
-| # | Chart | Type | Question |
-|---:|---|---|---|
-| 1 | Monthly Sales Trend | Line | How does Sales change month by month? |
-| 2 | Top 10 Countries by Sales | Horizontal bar | Which countries generate the highest Sales? |
-| 3 | Sales Contribution by Category | Donut | What share of Sales comes from each category? |
-| 4 | Top 10 Products by Sales | Horizontal bar | Which product IDs generate the highest Sales? |
-| 5 | Sales and Profit by Market | Clustered columns | How do Sales and Profit compare across markets? |
-| 6 | Discount vs. Profit | Scatter | How are discount rates associated with transaction-line Profit? |
+|  # | Chart                          | Type              | Question                                                        |
+| -: | ------------------------------ | ----------------- | --------------------------------------------------------------- |
+|  1 | Monthly Sales Trend            | Line              | How does Sales change month by month?                           |
+|  2 | Top 10 Countries by Sales      | Horizontal bar    | Which countries generate the highest Sales?                     |
+|  3 | Sales Contribution by Category | Donut             | What share of Sales comes from each category?                   |
+|  4 | Top 10 Products by Sales       | Horizontal bar    | Which product IDs generate the highest Sales?                   |
+|  5 | Sales and Profit by Market     | Clustered columns | How do Sales and Profit compare across markets?                 |
+|  6 | Discount vs. Profit            | Scatter           | How are discount rates associated with transaction-line Profit? |
 
 The scatter API samples at most 1,200 points for browser rendering while returning the full population count separately.
 
@@ -76,20 +84,20 @@ The scatter API samples at most 1,200 points for browser rendering while returni
 
 ```text
 Global Superstore XLS
-        |
-        v
+       |
+       v
 Jupyter / Python data inspection and preparation
-        |
-        v
+       |
+       v
 SQLite database (orders, order_lines, returns, people)
-        |
-        v
+       |
+       v
 Flask JSON API
-        |
-        v
+       |
+       v
 JavaScript + amCharts 5
-        |
-        v
+       |
+       v
 Interactive dashboard
 ```
 
@@ -97,16 +105,16 @@ The ML add-on loads a saved scikit-learn pipeline and uses the source workbook t
 
 ## 5. API Endpoints
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | Dashboard page |
-| GET | `/api/health` | Database connectivity and table counts |
-| GET | `/api/filters` | Available dates and filter options |
-| GET | `/api/dashboard` | KPIs and five aggregated chart datasets |
-| GET | `/api/discount-profit` | Discount/Profit scatter sample and full count |
-| GET | `/api/ml/model-info` | ML model status and metadata |
-| GET | `/api/ml/options` | Dropdown options for prediction form |
-| POST | `/api/ml/predict-sales` | Predict Sales for one order line |
+| Method | Endpoint                | Purpose                                       |
+| ------ | ----------------------- | --------------------------------------------- |
+| GET    | `/`                     | Dashboard page                                |
+| GET    | `/api/health`           | Database connectivity and table counts        |
+| GET    | `/api/filters`          | Available dates and filter options            |
+| GET    | `/api/dashboard`        | KPIs and five aggregated chart datasets       |
+| GET    | `/api/discount-profit`  | Discount/Profit scatter sample and full count |
+| GET    | `/api/ml/model-info`    | ML model status and metadata                  |
+| GET    | `/api/ml/options`       | Dropdown options for prediction form          |
+| POST   | `/api/ml/predict-sales` | Predict Sales for one order line              |
 
 ## 6. Local Setup — Windows PowerShell
 
@@ -123,6 +131,7 @@ python app.py
 Open `http://127.0.0.1:5000/`.
 
 Check:
+
 - `http://127.0.0.1:5000/api/health`
 - `http://127.0.0.1:5000/api/filters`
 - `http://127.0.0.1:5000/api/dashboard`
@@ -149,10 +158,10 @@ The SQLite file must remain on persistent storage at `database/global_sales.db`.
 Target: `Sales` for one transaction line. The selected model is `HistGradientBoostingRegressor` inside a scikit-learn preprocessing pipeline.
 
 | Metric | HistGradientBoosting | Random Forest |
-|---|---:|---:|
-| MAE | 146.732 | 151.969 |
-| RMSE | 342.823 | 359.556 |
-| R² | 0.485 | 0.433 |
+| ------ | -------------------: | ------------: |
+| MAE    |              146.732 |       151.969 |
+| RMSE   |              342.823 |       359.556 |
+| R²     |                0.485 |         0.433 |
 
 Evaluation used a chronological split: 33,759 training records (2011–2013) and 17,531 test records (2014). Predictions are estimates in the dataset's source units.
 
