@@ -4,6 +4,12 @@
 ![Course](https://img.shields.io/badge/DSAI_203-DATA_INTEGRATION_%26_VISUALIZATION-ff3045?style=for-the-badge&labelColor=090b11)
 ![Theme](https://img.shields.io/badge/UI-NEON_RED_DARK-ff3045?style=for-the-badge&labelColor=090b11)
 
+## Dashboard Preview
+
+![Global Sales Dashboard Preview](docs/screenshots/dashboard.png)
+
+*Interactive Global Sales & Performance Dashboard*
+
 An interactive retail analytics dashboard built with **Python, Flask, SQLite, JavaScript, and amCharts 5**. The dashboard explores sales performance across time, countries, markets, categories, and products. A transaction-line Sales prediction model is included as an additional component.
 
 > **Project status:** The source code, SQLite database, six chart modules, screenshots, notebooks, and ML artifact are included. Static source checks and SQLite integrity checks have been completed. Full Flask runtime testing and remote-server verification remain pending until the application is run in its target environment.
@@ -46,6 +52,7 @@ Date coverage: **2011-01-01 to 2014-12-31**. The data contains 147 countries, 7 
 ## 3. Dashboard Features
 
 ### Global filters
+
 - Start Date and End Date (inclusive)
 - Market
 - Region
@@ -54,6 +61,7 @@ Date coverage: **2011-01-01 to 2014-12-31**. The data contains 147 countries, 7 
 - Reset Filters
 
 ### KPIs
+
 - Total Sales
 - Total Profit
 - Total Orders (distinct Order IDs)
@@ -76,20 +84,20 @@ The scatter API samples at most 1,200 points for browser rendering while returni
 
 ```text
 Global Superstore XLS
-        |
-        v
+       |
+       v
 Jupyter / Python data inspection and preparation
-        |
-        v
+       |
+       v
 SQLite database (orders, order_lines, returns, people)
-        |
-        v
+       |
+       v
 Flask JSON API
-        |
-        v
+       |
+       v
 JavaScript + amCharts 5
-        |
-        v
+       |
+       v
 Interactive dashboard
 ```
 
@@ -123,6 +131,7 @@ python app.py
 Open `http://127.0.0.1:5000/`.
 
 Check:
+
 - `http://127.0.0.1:5000/api/health`
 - `http://127.0.0.1:5000/api/filters`
 - `http://127.0.0.1:5000/api/dashboard`

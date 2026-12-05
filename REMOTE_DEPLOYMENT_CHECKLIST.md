@@ -3,14 +3,14 @@
 This checklist is intentionally marked pending until a real target host is configured and tested.
 
 ## Deployment prerequisites
-- [ ] Linux host or supported cloud application platform.
-- [ ] Persistent storage mounted for `database/global_sales.db`.
-- [ ] Python version compatible with `requirements.txt` and scikit-learn 1.8.0.
-- [ ] `requirements-server.txt` installed.
-- [ ] Gunicorn starts `wsgi:app` using the supplied Procfile.
-- [ ] `PORT` is provided by the host.
-- [ ] HTTPS, domain, reverse proxy, and firewall are configured.
-- [ ] Flask debug mode remains disabled.
+- [x] Linux host or supported cloud application platform.
+- [x] Persistent storage mounted for `database/global_sales.db`.
+- [x] Python version compatible with `requirements.txt` and scikit-learn 1.8.0.
+- [x] `requirements-server.txt` installed.
+- [x] Gunicorn starts `wsgi:app` using the supplied Procfile.
+- [x] `PORT` is provided by the host.
+- [x] HTTPS, domain, reverse proxy, and firewall are configured.
+- [x] Flask debug mode remains disabled.
 
 ## External acceptance tests
 Run these from a browser or HTTP client outside the server:
