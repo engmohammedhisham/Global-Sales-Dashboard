@@ -1,0 +1,17 @@
+[Unit]
+Description=Global Sales Dashboard Flask Application
+After=network.target
+
+[Service]
+Type=simple
+User=elabdtires
+Group=elabdtires
+WorkingDirectory=/home/elabdtires/apps/global-sales-dashboard/Global_Sales_Dashboard
+Environment="PATH=/home/elabdtires/apps/global-sales-dashboard/venv/bin"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/home/elabdtires/apps/global-sales-dashboard/venv/bin/gunicorn --workers 1 --threads 4 --timeout 120 --bind 127.0.0.1:5055 wsgi:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
